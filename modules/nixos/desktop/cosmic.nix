@@ -1,6 +1,6 @@
-# COSMIC Desktop Environment + COSMIC Greeter (Desktop host).
-# Kept cleanly isolated in its own module so swapping to a custom compositor
-# (e.g. a future DenialWM-inspired ecosystem) is a single-line import change.
+# COSMIC Desktop Environment + COSMIC Greeter (Desktop & Laptop hosts).
+# Shared across both workstations for a single fluid desktop experience, while
+# remaining cleanly isolated in its own module for future customization.
 { ... }:
 {
   imports = [ ./common.nix ];

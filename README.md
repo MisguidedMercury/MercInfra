@@ -43,7 +43,7 @@ sudo nix --extra-experimental-features "nix-command flakes" run github:Misguided
 | Host | Hardware | Arch | Desktop / UI | LUKS Unlock | Primary Role |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`Desktop`** | Ryzen 5 5600X + Intel Arc B570 | `x86_64` | **COSMIC Desktop** + COSMIC Greeter | **TPM2 auto-unlock** (passphrase fallback) | Gaming (Steam + ProtonPlus) & Browsing |
-| **`Laptop`** | Core i5-11500H + RTX 3050 Ti (PRIME offload) | `x86_64` | **Umbriel** + **Noctalia Shell** + **Noctalia Greeter** + **Luciole** | **Passphrase typed at boot** | Dev (Rust, Blood, Dart/Flutter, Python), Light Gaming, Media Consumption |
+| **`Laptop`** | Core i5-11500H + RTX 3050 Ti (PRIME offload) | `x86_64` | **COSMIC Desktop** + COSMIC Greeter | **Passphrase typed at boot** | Dev (Rust, Blood, Dart/Flutter, Python), Light Gaming, Media Consumption |
 | **`RPi`** | Raspberry Pi 5 (8GB) | `aarch64` | Headless + Cockpit + Caddy Portal | **Unattended local keyfile** (offsite-ready) | Offsite Media Stack + AdGuard Home → Future DNS & Flutter Control Plane |
 | **`Server`** | Future Home Server / Mini PC | `x86_64` | Headless + Cockpit + Caddy Portal + KVM | **TPM2 auto-unlock** (passphrase fallback) | Dedicated Media Stack + Virtual Machines (KVM/libvirt) |
 
@@ -171,7 +171,7 @@ Helix (`hx`) is pre-configured across every host with the Solitude theme and app
 ## Theme, Wallpapers & Custom Fastfetch
 
 - **Single Source of Truth:** [`lib/solitude.nix`](lib/solitude.nix) defines every hex color from [Omarchy Solitude](https://github.com/HANCORE-linux/omarchy-solitude-theme) (`#101315` bg, `#cacccc` fg, `#798186` slate accent, `#de6145` terracotta ember) and Google Fonts (`Inter`, `JetBrains Mono`, `Space Grotesk`).
-- **Themed everywhere:** Limine bootloader, Noctalia Greeter, Noctalia Shell, Kitty, Zsh/Starship, Fastfetch, Zed, Helix, btop, Delta, Lazygit, and the Caddy Service Portal.
+- **Themed everywhere:** Limine bootloader, Kitty, Zsh/Starship, Fastfetch, Zed, Helix, btop, Delta, Lazygit, and the Caddy Service Portal.
 - **Wallpapers:** Drop images into [`wallpapers/`](wallpapers/), run `git add wallpapers/`, and rebuild. They appear automatically in `~/Pictures/Wallpapers` on `Desktop` and `Laptop`.
 - **Custom Fastfetch (`ff`):** Solitude-colored NixOS logo, **dynamic OS Age** (calculated from `/` birth time), Uptime, Kernel, Shell, WM/DE, CPU/GPU, RAM, Disk, and live Tailscale Mesh IP.
 
@@ -202,20 +202,19 @@ MercInfra/
 ├── wallpapers/                       # Your wallpaper collection (linked to ~/Pictures/Wallpapers)
 ├── hosts/
 │   ├── Desktop/                      # Ryzen 5600X + Arc B570 | COSMIC | Gaming | LUKS+TPM2
-│   ├── Laptop/                       # i5-11500H + RTX 3050 Ti | Umbriel/Noctalia | Dev | LUKS passphrase
+│   ├── Laptop/                       # i5-11500H + RTX 3050 Ti | COSMIC | Dev | LUKS passphrase
 │   ├── RPi/                          # Raspberry Pi 5 8GB | Media + AdGuard | LUKS keyfile
 │   └── Server/                       # Future Home Server | Media + KVM | LUKS+TPM2
 ├── modules/
 │   ├── nixos/
 │   │   ├── core/                     # nix, locale, users, networking/tailscale, limine/plymouth, btrfs, fonts, cockpit, sops
 │   │   ├── hardware/                 # amd-cpu, intel-cpu, intel-arc, nvidia-prime, rpi5
-│   │   ├── desktop/                  # common, cosmic, umbriel-noctalia (cleanly swappable!)
+│   │   ├── desktop/                  # common, cosmic (shared across Desktop & Laptop)
 │   │   ├── gaming/                   # Steam, ProtonPlus, GameMode, Gamescope, MangoHud
 │   │   ├── dev/                      # virtualization (libvirtd/QEMU/KVM + swtpm)
 │   │   └── services/                 # media-stack, adguard, reverse-proxy, merc-control-plane
 │   └── home/
 │       ├── core/                     # zsh/starship/aliases, kitty, fastfetch (OS age), git/delta, firefox/discord/btop
-│       ├── desktop/                  # umbriel-noctalia (Umbriel, Noctalia Shell, Luciole)
 │       └── dev/                      # Rust/Blood/Dart/Flutter/Python toolchains, Zed (all LSPs), Helix
 ├── secrets/                          # sops-nix `.sops.yaml` template & setup guide
 └── scripts/
@@ -228,7 +227,7 @@ MercInfra/
 ## Extending MercInfra
 
 - **Add a new host:** Copy `hosts/Server/` to `hosts/<NewHost>/`, add a `mkHost` entry in `flake.nix`, and run the installer.
-- **Swap to a future custom compositor (DenialWM-style):** Create `modules/nixos/desktop/my-wm.nix` and `modules/home/desktop/my-wm.nix`, then swap the single import line in `hosts/Laptop/default.nix` or `hosts/Desktop/default.nix`.
+- **Swap to a future custom compositor (DenialWM-style):** Create `modules/nixos/desktop/my-wm.nix`, then swap the single import line in `hosts/Laptop/default.nix` or `hosts/Desktop/default.nix`.
 - **Add encrypted secrets:** Follow [`secrets/README.md`](secrets/README.md) to enroll age keys and flip `merc.sops.enable = true`.
 - **Future Flutter Control Plane:** Every host already exposes Prometheus `node_exporter` metrics on port `9100` (over Tailscale), `systemd` over SSH/D-Bus, and `libvirtd` on KVM hosts (`Laptop`/`Server`). When we build the Flutter web app, we'll package it under `pkgs/` and toggle `merc.services.controlPlane.enableDashboard = true;` on `RPi`.
 
@@ -240,7 +239,7 @@ MercInfra/
 # Rebuild current host
 rebuild
 
-# Update all flake inputs (nixpkgs, noctalia, umbriel, blood-src, etc.) & rebuild
+# Update all flake inputs (nixpkgs, home-manager, disko, blood-src, etc.) & rebuild
 nru
 
 # Deploy RPi remotely from Laptop over Tailscale

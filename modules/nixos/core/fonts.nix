@@ -18,7 +18,7 @@
         ];
       })
 
-      # Nerd Font patched glyphs for Kitty, Starship, Fastfetch, Helix, and Noctalia
+      # Nerd Font patched glyphs for Kitty, Starship, Fastfetch, and Helix
       nerd-fonts.jetbrains-mono
       nerd-fonts.symbols-only
 

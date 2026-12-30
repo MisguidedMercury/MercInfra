@@ -1,6 +1,6 @@
 # Laptop — Daily Driver, Development & Light Gaming
 # Hardware: Intel Core i5-11500H + NVIDIA RTX 3050 Ti (PRIME offload)
-# Desktop:  Umbriel + Noctalia Shell + Noctalia Greeter + Luciole file manager
+# Desktop:  COSMIC Desktop + COSMIC Greeter
 # Dev:      Rust, Blood, Dart/Flutter, Python + Zed (all LSPs) + Helix
 # Boot:     Limine (Solitude theme) + Plymouth (NixOS BGRT) + Btrfs/LUKS (passphrase at boot)
 { ... }:
@@ -11,7 +11,7 @@
     ../../modules/nixos/core/boot-limine.nix
     ../../modules/nixos/hardware/intel-cpu.nix
     ../../modules/nixos/hardware/nvidia-prime.nix
-    ../../modules/nixos/desktop/umbriel-noctalia.nix
+    ../../modules/nixos/desktop/cosmic.nix
     ../../modules/nixos/gaming
     ../../modules/nixos/dev/virtualization.nix
     ../../modules/nixos/services/merc-control-plane.nix

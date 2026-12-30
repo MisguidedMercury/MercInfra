@@ -25,7 +25,7 @@
     };
   };
 
-  # Polkit, GVFS, trash/automount support for file managers (COSMIC Files & Luciole)
+  # Polkit, GVFS, trash/automount support for COSMIC Files & removable media
   security.polkit.enable = true;
   services.gvfs.enable = true;
   services.udisks2.enable = true;

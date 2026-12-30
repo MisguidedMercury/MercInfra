@@ -15,7 +15,7 @@
 
   inputs = {
     # Rolling nixpkgs-unstable gives us latest kernels (Intel Arc B570 Xe driver),
-    # COSMIC desktop, Noctalia/Umbriel ecosystem, and up-to-date dev toolchains.
+    # COSMIC desktop, and up-to-date dev toolchains.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     flake-parts = {
@@ -41,27 +41,6 @@
     # Raspberry Pi 5 support (vendor kernel, firmware, multi-gen kernelboot)
     nixos-raspberrypi = {
       url = "github:nvmd/nixos-raspberrypi/main";
-    };
-
-    # Noctalia Wayland desktop ecosystem for Laptop
-    umbriel = {
-      url = "github:noctalia-dev/umbriel";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Blood source (pinned for Zed extension grammar/assets)
@@ -168,22 +147,14 @@
             ];
           };
 
-          # Daily driver, dev machine & light gaming — i5-11500H + RTX 3050 Ti + Umbriel/Noctalia
+          # Daily driver, dev machine & light gaming — i5-11500H + RTX 3050 Ti + COSMIC
           Laptop = mercLib.mkHost {
             hostName = "Laptop";
             system = "x86_64-linux";
             modules = [
-              inputs.umbriel.nixosModules.default
-              inputs.noctalia.nixosModules.default
-              inputs.noctalia-greeter.nixosModules.default
-              inputs.luciole.nixosModules.default
               ./hosts/Laptop
             ];
             homeModules = [
-              inputs.umbriel.homeModules.default
-              inputs.noctalia.homeModules.default
-              inputs.luciole.homeModules.default
-              ./modules/home/desktop/umbriel-noctalia.nix
               ./modules/home/dev
             ];
           };

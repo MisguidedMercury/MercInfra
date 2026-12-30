@@ -57,7 +57,7 @@ echo -e "${RESET}"
 if [[ -z "$HOST" ]]; then
   echo "Select the host profile to install:"
   echo "  1) Desktop  — Ryzen 5600X / Arc B570 | COSMIC | Gaming | LUKS + TPM2"
-  echo "  2) Laptop   — i5-11500H / RTX 3050 Ti | Umbriel/Noctalia | Dev | LUKS Passphrase"
+  echo "  2) Laptop   — i5-11500H / RTX 3050 Ti | COSMIC | Dev | LUKS Passphrase"
   echo "  3) RPi      — Raspberry Pi 5 8GB | Media Stack + AdGuard | LUKS Local Keyfile"
   echo "  4) Server   — Future Home Server | Media Stack + VMs | LUKS + TPM2"
   echo
