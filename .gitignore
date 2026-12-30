@@ -1,0 +1,9 @@
+result
+result-*
+.direnv/
+*.age
+*.key
+age.key
+keys.txt
+.DS_Store
+hardware-configuration.nix.bak
