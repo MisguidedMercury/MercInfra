@@ -71,13 +71,18 @@ After rebooting into your freshly installed host:
    ```bash
    sudo tailscale up
    ```
-4. **Verify Cockpit from your phone or another Tailscale device:**
+4. **Authenticate GitHub (stays attached to Git permanently):**
+   ```bash
+   gh auth login
+   ```
+   *(Git is declaratively wired to `gh auth git-credential` and GNOME Keyring unlocks automatically at COSMIC login, so `git push`/`pull` stays authenticated across reboots and rebuilds.)*
+5. **Verify Cockpit from your phone or another Tailscale device:**
    Open `http://<host>:9090` (e.g., `http://desktop:9090`, `http://laptop:9090`, `http://rpi:9090`).
-5. **Desktop / Server TPM2 check (if not enrolled during Live ISO):**
+6. **Desktop / Server TPM2 check (if not enrolled during Live ISO):**
    ```bash
    sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-partlabel/disk-main-luks
    ```
-6. **Gaming (Desktop & Laptop):**
+7. **Gaming (Desktop & Laptop):**
    - Launch **ProtonPlus** to download the latest **CachyOS Proton** builds into Steam.
    - On **Laptop**, launch games on the RTX 3050 Ti with Steam launch options:
      ```text
@@ -87,7 +92,7 @@ After rebooting into your freshly installed host:
      ```text
      gamemoderun %command%
      ```
-7. **Zed + Blood Syntax Highlighting (Laptop):**
+8. **Zed + Blood Syntax Highlighting (Laptop):**
    - `blood` (`v0.0.28`) and `blood lsp` are pre-installed and wired into Zed & Helix.
    - To enable Blood syntax highlighting in Zed, press `Ctrl+Shift+P` → **`zed: install dev extension`** → select `~/.local/share/mercinfra/blood-zed-ext`.
 

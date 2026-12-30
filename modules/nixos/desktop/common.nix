@@ -32,6 +32,17 @@
   services.tumbler.enable = true;
   services.power-profiles-daemon.enable = true;
 
+  # Keyring (`gnome-keyring` + Secret Service) unlocked automatically at login
+  # via PAM so browsers, Discord, Zed, `gh`, and Git save credentials seamlessly
+  # without extra unlock popups. Seahorse provides a clean GUI to inspect keys.
+  services.gnome.gnome-keyring.enable = true;
+  programs.seahorse.enable = true;
+  security.pam.services = {
+    login.enableGnomeKeyring = true;
+    greetd.enableGnomeKeyring = true;
+    cosmic-greeter.enableGnomeKeyring = true;
+  };
+
   # Sensible Wayland-native defaults across Electron, Chromium, Firefox, Qt, and SDL
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";

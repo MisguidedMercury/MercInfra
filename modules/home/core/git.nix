@@ -1,11 +1,23 @@
 # Sensible Git defaults + Delta diff viewer (Solitude-styled) + Lazygit + GitHub CLI.
-{ pkgs, solitude, ... }:
+{
+  lib,
+  pkgs,
+  hostName,
+  solitude,
+  ...
+}:
 let
   c = solitude.colors;
+  isGui = builtins.elem hostName [
+    "Desktop"
+    "Laptop"
+  ];
 in
 {
   programs.git = {
     enable = true;
+    # gitFull includes `git-credential-libsecret` for GNOME Keyring integration
+    package = lib.mkIf isGui pkgs.gitFull;
     settings = {
       user = {
         name = "Mercury";
@@ -22,6 +34,8 @@ in
       rerere.enabled = true;
       column.ui = "auto";
       branch.sort = "-committerdate";
+      # Fallback credential store in GNOME Keyring for non-GitHub HTTPS remotes
+      credential.helper = lib.mkIf isGui "libsecret";
     };
   };
 
@@ -59,6 +73,16 @@ in
 
   programs.gh = {
     enable = true;
+    # Permanently wire `gh auth git-credential` into Git's config declaratively.
+    # After running `gh auth login` once, `git push`/`pull` to github.com stays
+    # authenticated across every NixOS rebuild (no `gh auth setup-git` needed).
+    gitCredentialHelper = {
+      enable = true;
+      hosts = [
+        "https://github.com"
+        "https://gist.github.com"
+      ];
+    };
     settings = {
       git_protocol = "https";
       prompt = "enabled";
